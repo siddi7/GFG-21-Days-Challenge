@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ newsletter_title }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 5px;
+        }
+        .content-section {
+            margin: 20px 0;
+            padding: 15px;
+            border-left: 4px solid #4CAF50;
+            background-color: #f9f9f9;
+        }
+        .article {
+            margin: 15px 0;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .article-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+        .article-summary {
+            margin: 5px 0;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 10px;
+            font-size: 12px;
+            color: #777;
+        }
+        .button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>{{ newsletter_title }}</h1>
+        <p>{{ newsletter_date }}</p>
+    </div>
+
+    <p>Hello {{ subscriber_name }},</p>
+
+    <p>Here's your personalized weekly roundup of the most relevant content in your areas of interest: {{ subscriber_preferences }}.</p>
+
+    {% if featured_article %}
+    <div class="content-section">
+        <h2>Featured Article</h2>
+        <div class="article">
+            <div class="article-title">{{ featured_article.title }}</div>
+            <div class="article-summary">{{ featured_article.summary }}</div>
+            <a href="{{ featured_article.url }}" class="button">Read Full Article</a>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if categorized_content %}
+    <div class="content-section">
+        <h2>Top Stories by Category</h2>
+        {% for category, articles in categorized_content.items() %}
+        <h3>{{ category.title() }}</h3>
+        {% for article in articles[:3] %}
+        <div class="article">
+            <div class="article-title">{{ article.title }}</div>
+            <div class="article-summary">{{ article.summary }}</div>
+            <a href="{{ article.url }}">Read more</a>
+        </div>
+        {% endfor %}
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if personalized_recommendations %}
+    <div class="content-section">
+        <h2>Just For You</h2>
+        {% for article in personalized_recommendations[:2] %}
+        <div class="article">
+            <div class="article-title">{{ article.title }}</div>
+            <div class="article-summary">{{ article.summary }}</div>
+            <a href="{{ article.url }}" class="button">Explore</a>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="content-section">
+        <h2>Community Insights</h2>
+        <p>Join our community of {{ subscriber_count }} professionals to discuss the latest trends and share knowledge.</p>
+        <a href="https://community.example.com" class="button">Join Community</a>
+    </div>
+
+    <div class="footer">
+        <p>You're receiving this email because you subscribed to our newsletter.</p>
+        <p><a href="{{ unsubscribe_url }}">Unsubscribe</a> | <a href="{{ preferences_url }}">Update Preferences</a></p>
+        <p>&copy; 2023 AI Newsletter. All rights reserved.</p>
+    </div>
+</body>
+</html>

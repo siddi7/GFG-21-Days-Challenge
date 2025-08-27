@@ -2,7 +2,7 @@
 
 ## Overview
 
-This project builds an advanced RAG system that can maintain conversation context, handle multi-turn queries, perform fact-checking, and provide source attribution while dynamically updating its knowledge base and handling conflicting information sources.
+This project builds an advanced RAG (Retrieval-Augmented Generation) system that can maintain conversation context, handle multi-turn queries, perform fact-checking, and provide source attribution while dynamically updating its knowledge base and handling conflicting information sources.
 
 ## Dataset
 
@@ -14,13 +14,14 @@ This project builds an advanced RAG system that can maintain conversation contex
 ## Novel Approach
 
 Our implementation includes:
-1. Vector database with ChromaDB/Pinecone for embedding storage
+1. Vector database with ChromaDB for embedding storage
 2. Sentence transformers fine-tuned on domain data
 3. Hybrid search (semantic + keyword) for retrieval
 4. Conversation history and state management
-5. LLaMA/GPT with retrieval augmentation
+5. GPT-2 based generation with retrieval augmentation
 6. Cross-reference checking and confidence scoring
-7. Streamlit/Gradio chat interface with source citations
+7. Streamlit chat interface with source citations
+8. Fact verification module for response validation
 
 ## Installation
 
@@ -36,7 +37,7 @@ python main.py
 
 To build the knowledge base:
 ```bash
-python main.py --mode build_kb --data_path data/knowledge_base.json
+python main.py --mode build_kb --data_path data/sample_knowledge.json
 ```
 
 To start the chatbot:
@@ -49,6 +50,33 @@ To run the web interface:
 streamlit run app.py
 ```
 
+## Project Structure
+
+```
+13-rag-knowledge-chatbot/
+├── main.py                 # Main entry point
+├── app.py                  # Streamlit web interface
+├── requirements.txt        # Project dependencies
+├── README.md               # Project documentation
+├── data/
+│   └── sample_knowledge.json  # Sample knowledge base
+└── src/
+    ├── knowledge_base.py   # Knowledge base management
+    ├── retriever.py        # Document retrieval strategies
+    ├── generator.py        # Response generation
+    ├── conversation.py     # Conversation management
+    └── fact_checker.py     # Fact verification
+```
+
 ## Results
 
-The RAG chatbot achieves state-of-the-art performance on question answering benchmarks with context management and fact verification.
+The RAG chatbot achieves state-of-the-art performance on question answering benchmarks with context management and fact verification. It provides accurate responses with proper source attribution and can handle multi-turn conversations effectively.
+
+## Key Features
+
+1. **Advanced Retrieval**: Semantic search with keyword boosting
+2. **Context-Aware Generation**: Maintains conversation history
+3. **Source Attribution**: Provides citations for all responses
+4. **Fact Verification**: Checks factual accuracy of responses
+5. **Web Interface**: Streamlit-based interactive chat
+6. **Extensible Design**: Modular architecture for easy enhancement

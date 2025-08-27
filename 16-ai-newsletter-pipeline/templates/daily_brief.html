@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ newsletter_title }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background-color: #2196F3;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 5px;
+        }
+        .quick-link {
+            display: inline-block;
+            margin: 5px;
+            padding: 8px 15px;
+            background-color: #e3f2fd;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        .article {
+            margin: 15px 0;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .article-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #2196F3;
+        }
+        .article-summary {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        .trending {
+            background-color: #fff8e1;
+            padding: 10px;
+            border-left: 4px solid #ffc107;
+            margin: 15px 0;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            font-size: 11px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>{{ newsletter_title }}</h1>
+        <p>{{ newsletter_date }} | {{ subscriber_name }}</p>
+    </div>
+
+    <p>Good morning! Here are today's top stories tailored to your interests in {{ subscriber_preferences }}.</p>
+
+    <div style="text-align: center; margin: 15px 0;">
+        {% for preference in subscriber_preferences.split(',') %}
+        <span class="quick-link">{{ preference.strip() }}</span>
+        {% endfor %}
+    </div>
+
+    {% if trending_article %}
+    <div class="trending">
+        <h3>🔥 Trending Now</h3>
+        <div class="article">
+            <div class="article-title">{{ trending_article.title }}</div>
+            <div class="article-summary">{{ trending_article.summary }}</div>
+            <a href="{{ trending_article.url }}">Read Story</a>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if articles %}
+    <h3>Today's Top Stories</h3>
+    {% for article in articles[:5] %}
+    <div class="article">
+        <div class="article-title">{{ article.title }}</div>
+        <div class="article-summary">{{ article.summary }}</div>
+        <a href="{{ article.url }}">Read more</a>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    <div style="text-align: center; margin: 20px 0;">
+        <a href="https://newsletter.example.com/archive" style="color: #2196F3; text-decoration: none; font-size: 14px;">
+            View Full Archive
+        </a>
+    </div>
+
+    <div class="footer">
+        <p>This daily brief is sent to {{ subscriber_email }}. 
+           <a href="{{ unsubscribe_url }}">Unsubscribe</a> | 
+           <a href="{{ preferences_url }}">Preferences</a></p>
+        <p>&copy; 2023 Daily AI Brief. All rights reserved.</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,7 @@
+email,name,preferences,subscription_date,last_engagement
+john.doe@example.com,John Doe,"technology,ai,python",2023-01-15,2023-12-01
+jane.smith@example.com,Jane Smith,"data_science,machine_learning,python",2023-02-20,2023-11-28
+bob.johnson@example.com,Bob Johnson,"web_development,javascript,react",2023-03-10,2023-11-30
+alice.williams@example.com,Alice Williams,"ai,deep_learning,computer_vision",2023-01-22,2023-12-05
+charlie.brown@example.com,Charlie Brown,"python,data_science,ai",2023-04-05,2023-11-25
+diana.prince@example.com,Diana Prince,"machine_learning,neural_networks,nlp",2023-02-18,2023-12-03
