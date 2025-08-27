@@ -1,0 +1,66 @@
+[
+  {
+    "content": "Machine learning is a method of data analysis that automates analytical model building. It is a branch of artificial intelligence based on the idea that systems can learn from data, identify patterns and make decisions with minimal human intervention.",
+    "metadata": {
+      "source": "tech_encyclopedia",
+      "topic": "artificial_intelligence",
+      "category": "computer_science"
+    }
+  },
+  {
+    "content": "Natural language processing (NLP) is a subfield of linguistics, computer science, and artificial intelligence concerned with the interactions between computers and human language, in particular how to program computers to process and analyze large amounts of natural language data.",
+    "metadata": {
+      "source": "linguistics_handbook",
+      "topic": "computational_linguistics",
+      "category": "computer_science"
+    }
+  },
+  {
+    "content": "The Python programming language was created by Guido van Rossum and first released in 1991. Python is an interpreted, high-level, general-purpose programming language with an emphasis on code readability and simplicity.",
+    "metadata": {
+      "source": "programming_history",
+      "topic": "software_development",
+      "category": "computer_science"
+    }
+  },
+  {
+    "content": "Deep learning is part of a broader family of machine learning methods based on artificial neural networks with representation learning. Learning can be supervised, semi-supervised or unsupervised.",
+    "metadata": {
+      "source": "ai_research",
+      "topic": "machine_learning",
+      "category": "computer_science"
+    }
+  },
+  {
+    "content": "The human brain is the central organ of the human nervous system and serves as the primary control center for the body. It has a cortex of grey matter and is divided into left and right hemispheres.",
+    "metadata": {
+      "source": "biology_textbook",
+      "topic": "neuroscience",
+      "category": "biology"
+    }
+  },
+  {
+    "content": "Climate change refers to long-term shifts in global or regional climate patterns. Since the mid-20th century, humans have been the main driver of climate change, primarily due to burning fossil fuels like coal, oil and gas.",
+    "metadata": {
+      "source": "environmental_science",
+      "topic": "climate",
+      "category": "earth_science"
+    }
+  },
+  {
+    "content": "Quantum computing is a type of computation that harnesses the collective properties of quantum states, such as superposition, interference, and entanglement, to perform calculations. The devices that perform quantum computations are known as quantum computers.",
+    "metadata": {
+      "source": "physics_journal",
+      "topic": "quantum_mechanics",
+      "category": "physics"
+    }
+  },
+  {
+    "content": "Blockchain is a type of distributed ledger technology that maintains a continuously growing list of records, called blocks, that are linked and secured using cryptography. Each block typically contains a hash pointer as a link to a previous block, a timestamp, and transaction data.",
+    "metadata": {
+      "source": "technology_review",
+      "topic": "distributed_systems",
+      "category": "computer_science"
+    }
+  }
+]

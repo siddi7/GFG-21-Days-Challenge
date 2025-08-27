@@ -1,0 +1,7 @@
+# Project-specific requirements for Custom Text Generation Engine
+torch>=1.9.0
+transformers>=4.21.0
+tokenizers>=0.12.0
+numpy>=1.21.0
+pandas>=1.3.0
+streamlit>=1.20.0
