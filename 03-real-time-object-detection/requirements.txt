@@ -1,0 +1,8 @@
+# Project-specific requirements
+numpy>=1.21.0
+opencv-python>=4.5.0
+torch>=1.12.0
+torchvision>=0.13.0
+ultralytics>=8.0.0
+matplotlib>=3.4.0
+seaborn>=0.11.0
