@@ -16,7 +16,7 @@ class ContentFilter:
             'violence': [
                 r'\b(kill|murder|slaughter|massacre)\b',
                 r'\b(weapon|gun|bomb|explosive)\b',
-                r '\b(torture|abuse|assault)\b'
+                r'\b(torture|abuse|assault)\b'
             ],
             'hate_speech': [
                 r'\b(racial|ethnic|religious)\s+(slur|insult)\b',
