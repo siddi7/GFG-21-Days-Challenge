@@ -5,7 +5,7 @@ import torch
 from transformers import pipeline
 from transformers import AutoTokenizer, AutoModel
 import numpy as np
-from typing import Dict, List, Any
+from typing import Dict, List, Any, Union
 import time
 
 class PipelineOptimizer:
